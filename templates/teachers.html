@@ -1,0 +1,60 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Teachers{% endblock %}
+{% block page_title %}Teachers{% endblock %}
+
+{% block content %}
+
+<div id="pageMessage" class="alert" hidden></div>
+
+<div class="result-card" id="resultCard" hidden>
+    <h3><i class="fa-solid fa-circle-check"></i> Teacher added</h3>
+    <p>Give these login details to the teacher. <strong>The password is shown only once.</strong> They must change it at first login.</p>
+    <div class="cred-row"><span>Username (email)</span><strong id="credUser"></strong></div>
+    <div class="cred-row"><span>Temporary password</span><strong id="credPass"></strong></div>
+</div>
+
+<section class="panel" style="margin-bottom: 24px;">
+    <h3>Add Teacher</h3>
+    <p style="color: var(--text-light); font-size: 0.88rem; margin-bottom: 14px;">
+        Teachers can view Attendance Records and Reports only. They cannot register students, scan faces or see contact details.
+    </p>
+    <form id="teacherForm" novalidate>
+        <div class="form-grid">
+            <div class="field"><label for="tname">Full Name</label><input type="text" id="tname" maxlength="80" placeholder="e.g. Anita Rao"></div>
+            <div class="field"><label for="temail">Email (used to log in)</label><input type="email" id="temail" maxlength="120" placeholder="teacher@college.edu"></div>
+        </div>
+        <div class="btn-row" style="margin-top: 18px;">
+            <button type="submit" class="btn btn-primary" id="addBtn"><i class="fa-solid fa-user-plus"></i> Add Teacher</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>All Teachers ({{ teachers|length }})</h3>
+    {% if teachers %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Teacher</th><th>Email</th><th>Added</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for t in teachers %}
+                <tr>
+                    <td><div class="cell-user"><span class="mini-avatar">{{ t.name[0]|upper }}</span> {{ t.name }}</div></td>
+                    <td>{{ t.email }}</td>
+                    <td>{{ t.joined }}</td>
+                    <td><button class="btn-face btn-reset" data-kind="teacher" data-id="{{ t.teacher_id }}" data-name="{{ t.name }}" title="Reset password"><i class="fa-solid fa-key"></i></button> <button class="btn-delete" data-id="{{ t.teacher_id }}" data-name="{{ t.name }}" title="Delete teacher"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-note">No teachers yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/teachers.js"></script> followed by a new line <script src="/static/js/reset.js"></script>
+{% endblock %}

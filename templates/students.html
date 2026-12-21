@@ -1,0 +1,81 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Students{% endblock %}
+{% block page_title %}Students{% endblock %}
+
+{% block content %}
+
+<div id="pageMessage" class="alert" hidden></div>
+
+<section class="panel">
+    <div class="panel-head toolbar">
+        <h3>All Students ({{ students|length }})</h3>
+        <div class="toolbar-right">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search name, roll no. or branch">
+            </div>
+            <a href="/admin/register-student" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+        </div>
+    </div>
+
+    {% if students %}
+    <div class="table-wrap">
+        <table id="studentsTable">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll No.</th>
+                    <th>Branch</th>
+                    <th>Sem</th>
+                    <th>Email</th>
+                    <th>Parent Phone</th>
+                    <th>Consent</th>
+                    <th>Face Data</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr data-search="{{ (s.name ~ ' ' ~ s.roll_number ~ ' ' ~ s.branch)|lower }}">
+                    <td><div class="cell-user"><span class="mini-avatar">{{ s.name[0]|upper }}</span> {{ s.name }}</div></td>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.branch }}</td>
+                    <td>{{ s.semester }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.parent_phone }}</td>
+                    <td>
+                        {% if s.consent_status %}
+                        <span class="status present">Given</span>
+                        {% else %}
+                        <span class="status absent">Missing</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if s.has_face %}
+                        <span class="status present">Registered</span>
+                        {% else %}
+                        <span class="status pending">Not registered</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/admin/students/{{ s.student_id }}/face" class="btn-face" title="Register face"><i class="fa-solid fa-camera"></i></a> <button class="btn-delete" data-id="{{ s.student_id }}" data-name="{{ s.name }}" title="Delete student">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="empty-note" id="noMatch" hidden>No students match your search.</p>
+    {% else %}
+    <p class="empty-note">No students yet. Click <strong>Add Student</strong> to register the first one.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/students.js"></script> followed by a new line <script src="/static/js/reset.js"></script>
+{% endblock %}

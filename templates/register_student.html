@@ -1,0 +1,97 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Register Student{% endblock %}
+{% block page_title %}Register Student{% endblock %}
+
+{% block content %}
+
+<div class="notice notice-purple">
+    <i class="fa-solid fa-camera"></i>
+    <div>
+        <strong>Face registration comes next (Phase 7).</strong>
+        Right now we save the student's details and consent. The laptop-webcam face scan is added in Phase 7.
+    </div>
+</div>
+
+<!-- Shown only after a successful registration -->
+<div class="result-card" id="resultCard" hidden>
+    <h3><i class="fa-solid fa-circle-check"></i> Student registered</h3>
+    <p>Give these login details to the student. <strong>The password is shown only once</strong> and cannot be viewed again.</p>
+    <div class="cred-row"><span>Username (roll number)</span><strong id="credUser"></strong></div>
+    <div class="cred-row"><span>Temporary password</span><strong id="credPass"></strong></div>
+</div>
+
+<section class="panel">
+    <h3>Student Details</h3>
+
+    <div id="formMessage" class="alert" hidden></div>
+
+    <form id="studentForm" novalidate>
+        <div class="form-grid">
+            <div class="field">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" maxlength="80" placeholder="e.g. Rahul Sharma">
+            </div>
+
+            <div class="field">
+                <label for="roll_number">Roll Number</label>
+                <input type="text" id="roll_number" name="roll_number" maxlength="20" placeholder="e.g. BCA101">
+            </div>
+
+            <div class="field">
+                <label for="branch">Branch</label>
+                <select id="branch" name="branch">
+                    <option value="">Select branch</option>
+                    {% for b in branches %}
+                    <option value="{{ b }}">{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="semester">Semester</label>
+                <select id="semester" name="semester">
+                    <option value="">Select semester</option>
+                    {% for s in semesters %}
+                    <option value="{{ s }}">Semester {{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" maxlength="120" placeholder="student@example.com">
+            </div>
+
+            <div class="field">
+                <label for="parent_phone">Parent Contact Number</label>
+                <input type="tel" id="parent_phone" name="parent_phone" maxlength="14" placeholder="10-digit mobile number">
+            </div>
+        </div>
+
+        <div class="consent-box">
+            <label>
+                <input type="checkbox" id="consent" name="consent">
+                <span>
+                    <strong>Consent for facial data.</strong>
+                    The student agrees that SmartAttend may create a numeric face encoding for attendance.
+                    No photograph is stored, and the student can withdraw consent and delete their
+                    facial data at any time.
+                </span>
+            </label>
+        </div>
+
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+                <i class="fa-solid fa-user-plus"></i> Register Student
+            </button>
+            <button type="reset" class="btn btn-outline" id="resetBtn">Clear</button>
+        </div>
+    </form>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/register.js"></script>
+{% endblock %}

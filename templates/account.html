@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - SmartAttend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/forms.css">
+</head>
+<body class="dash-body">
+    <div class="main" style="margin-left: 0;">
+        <header class="topbar">
+            <a href="/" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+                <span class="logo-text">Smart<span>Attend</span></span>
+            </a>
+            <div class="topbar-right">
+                {% if not must_change %}
+                <a href="{{ home_url }}" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+                {% endif %}
+                <a href="/logout" class="btn btn-outline"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </header>
+
+        <main class="content" style="max-width: 760px; margin: 0 auto;">
+            {% if must_change %}
+            <div class="alert info">
+                <i class="fa-solid fa-key"></i>
+                You are using a temporary or default password. Please choose a new password to continue.
+            </div>
+            {% endif %}
+
+            <div id="msg" class="alert" hidden></div>
+
+            <section class="panel">
+                <h3>Change Password</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 16px;">
+                    Signed in as <strong>{{ username }}</strong> ({{ role }})
+                </p>
+                <form id="pwForm" data-forced="{{ 'yes' if must_change else 'no' }}" novalidate>
+                    <div class="stack">
+                        <div class="field">
+                            <label for="current">Current password</label>
+                            <input type="password" id="current" autocomplete="current-password" maxlength="128">
+                        </div>
+                        <div class="field">
+                            <label for="new">New password</label>
+                            <input type="password" id="new" autocomplete="new-password" maxlength="128">
+                        </div>
+                        <div class="field">
+                            <label for="confirm">Confirm new password</label>
+                            <input type="password" id="confirm" autocomplete="new-password" maxlength="128">
+                        </div>
+                    </div>
+                    <ul class="tips" style="margin: 14px 0; max-width: none;">
+                        <li><i class="fa-solid fa-check"></i> At least 8 characters, with a letter and a number</li>
+                        <li><i class="fa-solid fa-check"></i> Not your username and not a common password</li>
+                    </ul>
+                    <button type="submit" class="btn btn-primary" id="pwBtn"><i class="fa-solid fa-lock"></i> Change Password</button>
+                </form>
+            </section>
+
+            {% if student %}
+            <section class="panel" id="privacyPanel" style="margin-top: 24px;">
+                <h3>My Privacy</h3>
+                <div class="cred-row"><span>Consent for facial data</span>
+                    {% if student.consent_status %}
+                    <span class="status present">Given{% if student.consent_date %} on {{ student.consent_date[:10] }}{% endif %}</span>
+                    {% else %}
+                    <span class="status absent">Withdrawn</span>
+                    {% endif %}
+                </div>
+                <div class="cred-row"><span>Facial data stored</span>
+                    {% if student.has_face %}<span class="status present">Yes (numbers only, no photo)</span>
+                    {% else %}<span class="status pending">No</span>{% endif %}
+                </div>
+                <p style="color: var(--text-light); font-size: 0.88rem; margin: 12px 0;">
+                    You can delete your facial data or withdraw your consent at any time.
+                    Withdrawing also deletes your facial data. Your past attendance records are kept for college records.
+                    To use face attendance again, ask the admin to record your consent and register your face again.
+                </p>
+                <div class="btn-row">
+                    {% if student.has_face %}
+                    <button type="button" class="btn btn-danger btn-sm" data-action="delete_face"><i class="fa-solid fa-trash"></i> Delete my facial data</button>
+                    {% endif %}
+                    {% if student.consent_status %}
+                    <button type="button" class="btn btn-danger btn-sm" data-action="withdraw"><i class="fa-solid fa-ban"></i> Withdraw consent</button>
+                    {% endif %}
+                </div>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+
+    <script src="/static/js/account.js"></script>
+</body>
+</html>

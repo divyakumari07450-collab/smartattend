@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ code }} - SmartAttend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .err { min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; text-align: center; padding: 24px; }
+        .err h1 { font-size: 6rem; line-height: 1; }
+        .err p { color: var(--text-light); margin: 10px 0 24px; max-width: 420px; }
+    </style>
+</head>
+<body>
+    <div class="err">
+        <h1 class="gradient-text">{{ code }}</h1>
+        <h2>{{ title }}</h2>
+        <p>{{ message }}</p>
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+</body>
+</html>

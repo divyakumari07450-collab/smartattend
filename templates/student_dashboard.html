@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance - SmartAttend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/forms.css">
+</head>
+<body class="dash-body">
+
+    <div class="main" style="margin-left: 0;">
+        <header class="topbar">
+            <a href="/" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+                <span class="logo-text">Smart<span>Attend</span></span>
+            </a>
+            <div class="topbar-right">
+                <div class="user-chip">
+                    <div class="avatar">{{ student.name[0]|upper }}</div>
+                    <div class="user-info"><strong>{{ student.name }}</strong><span>Student</span></div>
+                </div>
+                <a href="/account" class="btn btn-outline"><i class="fa-solid fa-shield-halved"></i> Privacy and Password</a> <a href="/logout" class="btn btn-outline"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </header>
+
+        <main class="content" style="max-width: 1100px; margin: 0 auto;">
+
+            {% if low %}
+            <div class="alert error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Your attendance is below {{ low_limit }}%. Please attend regularly.
+            </div>
+            {% endif %}
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div><span>Total Classes</span><strong>{{ total_classes }}</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                    <div><span>Classes Attended</span><strong>{{ attended }}</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-user-xmark"></i></div>
+                    <div><span>Classes Missed</span><strong>{{ absent }}</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div><span>Attendance</span><strong>{{ percent }}%</strong></div>
+                </div>
+            </section>
+
+            <section class="grid-two">
+                <div class="panel">
+                    <h3>My Profile</h3>
+                    <div class="cred-row"><span>Name</span><strong style="font-family: inherit; font-size: 1rem;">{{ student.name }}</strong></div>
+                    <div class="cred-row"><span>Roll number</span><strong style="font-family: inherit; font-size: 1rem;">{{ student.roll_number }}</strong></div>
+                    <div class="cred-row"><span>Branch / Semester</span><strong style="font-family: inherit; font-size: 1rem;">{{ student.branch }} / {{ student.semester }}</strong></div>
+                    <div class="cred-row"><span>Email</span><strong style="font-family: inherit; font-size: 1rem;">{{ student.email }}</strong></div>
+                    <div class="cred-row"><span>Facial data consent</span>
+                        {% if student.consent_status %}<span class="status present">Given</span>{% else %}<span class="status absent">Missing</span>{% endif %}
+                    </div>
+                    <div class="cred-row"><span>Face registered</span>
+                        {% if student.has_face %}<span class="status present">Yes</span>{% else %}<span class="status pending">Not yet</span>{% endif %}
+                    </div>
+                </div>
+
+                <div class="panel percent-panel">
+                    <h3>My Attendance</h3>
+                    <div class="ring" style="--value: {{ percent }};">
+                        <div class="ring-inner"><strong>{{ percent }}%</strong><span>Present</span></div>
+                    </div>
+                    <p class="ring-note">{{ attended }} of {{ total_classes }} classes</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>Attendance History</h3>
+                {% if history %}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                        <tbody>
+                            {% for h in history %}
+                            <tr>
+                                <td>{{ h.date }}</td>
+                                <td>{{ h.time }}</td>
+                                <td><span class="status {{ h.status|lower }}">{{ h.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="empty-note">No classes have been recorded yet.</p>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

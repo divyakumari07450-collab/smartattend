@@ -1,0 +1,84 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Register Face{% endblock %}
+{% block page_title %}Register Face{% endblock %}
+
+{% block content %}
+
+{% if blocked %}
+<section class="panel blocked-panel">
+    <i class="fa-solid fa-laptop"></i>
+    <h3>Face scanning is available only on a laptop or desktop computer</h3>
+    <p>This device looks like a phone or tablet, so the camera was not opened. Please open SmartAttend on the college laptop.</p>
+    <a href="/admin/students" class="btn btn-primary">Back to Students</a>
+</section>
+
+{% elif not face_ready %}
+<section class="panel blocked-panel">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h3>Face libraries are not installed</h3>
+    <p>Finish Phase 7A, run <code>python test_face_install.py</code> until it says "All good", then restart <code>python app.py</code>.</p>
+    <a href="/admin/students" class="btn btn-primary">Back to Students</a>
+</section>
+
+{% elif not student.consent_status %}
+<section class="panel blocked-panel">
+    <i class="fa-solid fa-shield-halved"></i>
+    <h3>Consent is missing</h3>
+    <p>{{ student.name }} has not given consent for facial data, so the face cannot be registered.</p>
+    <a href="/admin/students" class="btn btn-primary">Back to Students</a>
+</section>
+
+{% else %}
+<section class="panel" id="scanPanel" data-student-id="{{ student.student_id }}">
+
+    <div class="student-strip">
+        <div class="avatar">{{ student.name[0]|upper }}</div>
+        <div>
+            <strong>{{ student.name }}</strong>
+            <span>{{ student.roll_number }} &middot; {{ student.branch }} &middot; Semester {{ student.semester }}</span>
+        </div>
+        {% if student.has_face %}
+        <span class="status present">Face already registered</span>
+        {% else %}
+        <span class="status pending">Face not registered</span>
+        {% endif %}
+    </div>
+
+    {% if student.has_face %}
+    <div class="alert info">A face is already saved for this student. Scanning again will replace it.</div>
+    {% endif %}
+
+    <div id="scanMessage" class="alert" hidden></div>
+
+    <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="camera-placeholder" id="placeholder">
+            <i class="fa-solid fa-video-slash"></i>
+            <span>Camera is off</span>
+        </div>
+        <div class="face-guide" id="guide" hidden></div>
+        <div class="camera-prompt" id="prompt" hidden></div>
+    </div>
+    <canvas id="canvas" hidden></canvas>
+
+    <ul class="tips">
+        <li><i class="fa-solid fa-sun"></i> Sit 40 to 60 cm from the screen with light in front of your face.</li>
+        <li><i class="fa-solid fa-user"></i> Only the student should be in the picture.</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Photos are not saved. Only 5 sets of numbers are stored.</li>
+    </ul>
+
+    <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="startBtn"><i class="fa-solid fa-video"></i> Start Camera</button>
+        <button type="button" class="btn btn-primary" id="scanBtn" disabled><i class="fa-solid fa-camera"></i> Scan Face</button>
+        <a href="/admin/students" class="btn btn-outline" id="doneLink" hidden>Back to Students</a>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/webcam.js"></script>
+<script src="/static/js/register_face.js"></script>
+{% endblock %}

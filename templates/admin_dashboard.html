@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartAttend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body class="dash-body">
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <a href="/" class="logo logo-light sidebar-logo">
+            <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+            <span class="logo-text">Smart<span>Attend</span></span>
+        </a>
+
+        <nav class="side-nav">
+            <p class="nav-title">Main</p>
+            <a href="/admin/dashboard" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="/admin/register-student"><i class="fa-solid fa-user-plus"></i> Register Student</a>
+            <a href="/admin/take-attendance" class="{{ 'active' if active_page == 'attendance' }}"><i class="fa-solid fa-camera"></i> Take Attendance</a>
+            <a href="/admin/attendance"><i class="fa-solid fa-table-list"></i> Attendance Records</a>
+
+            <p class="nav-title">Insights</p>
+            <a href="/admin/reports"><i class="fa-solid fa-chart-pie"></i> Reports and Analytics</a>
+            <a href="/admin/notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+
+            <p class="nav-title">Manage</p>
+            <a href="/admin/students"><i class="fa-solid fa-users"></i> Students</a>
+            <a href="/admin/teachers"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
+            <a href="/admin/privacy"><i class="fa-solid fa-shield-halved"></i> Privacy and Consent</a>
+        </nav>
+
+        <a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="main">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <span class="today" id="todayDate"></span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-dot"></span></button>
+                <div class="user-chip">
+                    <div class="avatar">A</div>
+                    <div class="user-info"><strong>Admin</strong><span>Administrator</span></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <div class="sample-banner">
+                <i class="fa-solid fa-circle-info"></i>
+                All numbers on this page come from the database.
+            </div>
+
+            <!-- Stat cards -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div><span>Total Students</span><strong class="count" data-target="{{ total_students }}">0</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div><span>Total Teachers</span><strong class="count"  data-target="{{ total_teachers }}">0</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                    <div><span>Present Today</span><strong class="count" data-target="{{ present_today }}">0</strong></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fa-solid fa-user-xmark"></i></div>
+                    <div><span>Absent Today</span><strong class="count" data-target="{{ absent_today }}">0</strong></div>
+                </div>
+            </section>
+
+            <!-- Percentage + quick actions -->
+            <section class="grid-two">
+                <div class="panel percent-panel">
+                    <h3>Today's Attendance</h3>
+                    <div class="ring" style="--value: {{ percent }};">
+                        <div class="ring-inner"><strong>{{ percent }}%</strong><span>Present</span></div>
+                    </div>
+                    <p class="ring-note">{{ present_today }} of {{ total_students }} students are present</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+                    <div class="actions">
+                        <a href="/admin/register-student" class="action"><i class="fa-solid fa-user-plus"></i><span>Register Student</span></a>
+                        <a href="/admin/take-attendance" class="action"><i class="fa-solid fa-camera"></i><span>Take Attendance</span></a>
+                        <a href="/admin/reports" class="action"><i class="fa-solid fa-chart-column"></i><span>View Reports</span></a>
+                        <a href="/admin/notifications" class="action"><i class="fa-solid fa-envelope"></i><span>Notify Absentees</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent activity -->
+            <section class="panel">
+                <div class="panel-head">
+                    <h3>Recent Attendance Activity</h3>
+                    <a href="/admin/attendance" class="view-all">View all</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No.</th>
+                                <th>Branch</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                                                <tbody>
+                            {% for r in recent %}
+                            <tr>
+                                <td><div class="cell-user"><span class="mini-avatar">{{ r.name[0]|upper }}</span> {{ r.name }}</div></td>
+                                <td>{{ r.roll_number }}</td>
+                                <td>{{ r.branch }}</td>
+                                <td>{{ r.date }} · {{ r.time }}</td>
+                                <td><span class="status present">Present</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" style="text-align: center; color: #64748b; padding: 24px;">No attendance has been marked yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

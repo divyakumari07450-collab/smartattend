@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend - AI-Based Face Recognition Attendance System</title>
+    <meta name="description" content="SmartAttend is a smart attendance management platform that uses AI face recognition and blink detection.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Our CSS file -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+                <span class="logo-text">Smart<span>Attend</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/login" class="btn btn-outline nav-mobile-btn">Login</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/login" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <span class="badge"><i class="fa-solid fa-bolt"></i> AI-Powered Attendance</span>
+                <h1>Smart Attendance with <span class="gradient-text">Face Recognition</span></h1>
+                <p>
+                    SmartAttend identifies students with their face and verifies they are real
+                    using eye-blink detection. Attendance is marked in seconds,
+                    with no registers and no proxy.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/login" class="btn btn-primary btn-lg">
+                        Get Started <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-circle-play"></i> See How It Works
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>1 sec</strong><span>Per student</span></div>
+                    <div><strong>100%</strong><span>Automatic</span></div>
+                    <div><strong>0</strong><span>Paper registers</span></div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="preview-title">Live Attendance</span>
+                    </div>
+                    <div class="face-box">
+                        <i class="fa-solid fa-user"></i>
+                        <div class="scan-line"></div>
+                        <span class="corner tl"></span>
+                        <span class="corner tr"></span>
+                        <span class="corner bl"></span>
+                        <span class="corner br"></span>
+                    </div>
+                    <div class="preview-status">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Liveness verified. Attendance marked.
+                    </div>
+                </div>
+
+                <div class="float-card float-1">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <div><strong>92%</strong><span>Attendance</span></div>
+                </div>
+                <div class="float-card float-2">
+                    <i class="fa-solid fa-eye"></i>
+                    <div><strong>Blink</strong><span>Liveness check</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section section-light" id="about">
+        <div class="container about-inner">
+            <div class="about-text">
+                <span class="section-tag">About the Project</span>
+                <h2>A smarter way to manage college attendance</h2>
+                <p>
+                    Taking attendance by roll call wastes class time, and paper registers
+                    can be misused through proxy attendance. SmartAttend solves these
+                    problems with artificial intelligence.
+                </p>
+                <p>
+                    Teachers, students and administrators each get their own dashboard.
+                    Everything is stored safely, and facial data is collected only
+                    with the student's consent.
+                </p>
+                <ul class="check-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Saves class time</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Reduces proxy attendance</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Instant reports and charts</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Privacy-first design</li>
+                </ul>
+            </div>
+            <div class="about-cards">
+                <div class="mini-card"><i class="fa-solid fa-user-shield"></i><h4>Admin</h4><p>Manage students and reports</p></div>
+                <div class="mini-card"><i class="fa-solid fa-chalkboard-user"></i><h4>Teacher</h4><p>View attendance and analytics</p></div>
+                <div class="mini-card"><i class="fa-solid fa-user-graduate"></i><h4>Student</h4><p>Mark and track attendance</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Features</span>
+                <h2>Everything you need in one platform</h2>
+                <p>Powerful features designed for colleges, teachers and students.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-camera"></i></div>
+                    <h3>Face Recognition</h3>
+                    <p>Identifies registered students using their face through the laptop webcam.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-eye"></i></div>
+                    <h3>Blink Liveness Check</h3>
+                    <p>Asks the student to blink, so a simple photograph is rejected.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-ban"></i></div>
+                    <h3>No Duplicate Attendance</h3>
+                    <p>Each student can mark attendance only once per day.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                    <h3>Email and SMS Alerts</h3>
+                    <p>Absent students or parents are notified automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-chart-column"></i></div>
+                    <h3>Charts and Analytics</h3>
+                    <p>Daily and monthly reports with pie charts and bar charts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Privacy and Security</h3>
+                    <p>Consent first, no photos stored, and facial data can be deleted anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section-light" id="how-it-works">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">How It Works</span>
+                <h2>Four simple steps</h2>
+                <p>From registration to report, everything is automatic.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Register</h3>
+                    <p>Admin adds the student and the student gives consent.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Scan Face</h3>
+                    <p>The face is converted to numbers. The photo is not saved.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Blink to Verify</h3>
+                    <p>The student blinks to prove they are a real person.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Attendance Marked</h3>
+                    <p>Record saved, charts updated, absentees notified.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CALL TO ACTION ================= -->
+    <section class="cta">
+        <div class="container cta-inner">
+            <h2>Ready to make attendance smarter?</h2>
+            <p>Log in and start using SmartAttend today.</p>
+            <a href="/login" class="btn btn-white btn-lg">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="#home" class="logo logo-light">
+                    <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+                    <span class="logo-text">Smart<span>Attend</span></span>
+                </a>
+                <p>AI-Based Face Recognition Attendance System.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/login">Login</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SmartAttend. BCA Final Year Project.
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

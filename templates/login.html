@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartAttend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+
+        <!-- Left side: branding -->
+        <aside class="auth-side">
+            <a href="/" class="logo logo-light">
+                <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+                <span class="logo-text">Smart<span>Attend</span></span>
+            </a>
+
+            <div class="auth-side-content">
+                <h1>Attendance made <span>smart</span> and secure.</h1>
+                <p>Face recognition, blink verification and instant reports, all in one platform.</p>
+
+                <ul class="auth-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Face recognition attendance</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Blink-based liveness check</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Charts and monthly reports</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Privacy-first facial data</li>
+                </ul>
+            </div>
+
+            <small>&copy; 2026 SmartAttend. BCA Final Year Project.</small>
+        </aside>
+
+        <!-- Right side: login form -->
+        <main class="auth-main">
+            <div class="auth-card">
+                <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+                <h2 id="loginTitle">Admin Login</h2>
+                <p class="auth-sub" id="loginSub">Sign in to manage students, teachers and reports.</p>
+
+                <!-- Role tabs -->
+                <div class="role-tabs" id="roleTabs">
+                    <button type="button" class="role-tab active" data-role="admin">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                    </button>
+                    <button type="button" class="role-tab" data-role="teacher">
+                        <i class="fa-solid fa-chalkboard-user"></i> Teacher
+                    </button>
+                    <button type="button" class="role-tab" data-role="student">
+                        <i class="fa-solid fa-user-graduate"></i> Student
+                    </button>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <input type="hidden" name="role" id="roleInput" value="admin">
+
+                    <div class="form-group">
+                        <label for="username" id="usernameLabel">Username</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username" name="username" placeholder="Enter admin username" autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" class="toggle-pass" id="togglePass" aria-label="Show or hide password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <span></span>
+                        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+                    </div>
+
+                    <div id="formMessage" class="form-message"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login
+                    </button>
+                </form>
+
+                                <p class="demo-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Students sign in with their roll number, teachers with their email, using the temporary password given by the admin. You will be asked to change it at first login.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Privacy and Consent{% endblock %}
+{% block page_title %}Privacy and Consent{% endblock %}
+
+{% block content %}
+
+<div id="pageMessage" class="alert" hidden></div>
+
+<section class="panel" style="margin-bottom: 24px;">
+    <h3>What SmartAttend stores</h3>
+    <ul class="tips" style="margin: 0; max-width: none;">
+        <li><i class="fa-solid fa-shield-halved"></i> Faces are stored only as numbers (face encodings). No photograph is saved.</li>
+        <li><i class="fa-solid fa-camera"></i> Webcam pictures are processed in memory and discarded.</li>
+        <li><i class="fa-solid fa-file-signature"></i> Consent is required before a face can be registered.</li>
+        <li><i class="fa-solid fa-trash"></i> Withdrawing consent deletes the facial data immediately. Past attendance records are kept.</li>
+    </ul>
+</section>
+
+<section class="panel" style="margin-bottom: 24px;">
+    <h3>Consent and facial data ({{ students|length }} students)</h3>
+    {% if students %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Student</th><th>Roll No.</th><th>Branch</th><th>Consent</th><th>Facial data</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td><div class="cell-user"><span class="mini-avatar">{{ s.name[0]|upper }}</span> {{ s.name }}</div></td>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.branch }}</td>
+                    <td>
+                        {% if s.consent_status %}
+                        <span class="status present">Given</span>
+                        {% if s.consent_date %}<br><small>{{ s.consent_date[:10] }}</small>{% endif %}
+                        {% else %}
+                        <span class="status absent">Not given</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if s.has_face %}<span class="status present">Stored</span>
+                        {% else %}<span class="status pending">None</span>{% endif %}
+                    </td>
+                    <td>
+                        <div class="action-cell">
+                            {% if s.has_face %}
+                            <button class="btn btn-outline btn-sm" data-action="delete_face" data-id="{{ s.student_id }}" data-name="{{ s.name }}">Delete face data</button>
+                            {% endif %}
+                            {% if s.consent_status %}
+                            <button class="btn btn-danger btn-sm" data-action="withdraw" data-id="{{ s.student_id }}" data-name="{{ s.name }}">Withdraw consent</button>
+                            {% else %}
+                            <button class="btn btn-outline btn-sm" data-action="grant" data-id="{{ s.student_id }}" data-name="{{ s.name }}">Record consent</button>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-note">No students yet.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Audit log (latest 30)</h3>
+    {% if audit %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Time (UTC)</th><th>Who</th><th>Action</th><th>Details</th></tr></thead>
+            <tbody>
+                {% for a in audit %}
+                <tr><td>{{ a.created_at }}</td><td>{{ a.actor }}</td><td>{{ a.action }}</td><td>{{ a.detail }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-note">Nothing recorded yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/privacy.js"></script>
+{% endblock %}

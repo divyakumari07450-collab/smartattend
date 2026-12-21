@@ -1,0 +1,137 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Notifications{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+
+{% block content %}
+
+<div id="pageMessage" class="alert" hidden></div>
+
+<section class="mode-cards">
+    <div class="mode-card">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+            <strong>Email</strong>
+            {% if state.email_live %}
+            <span class="status present">LIVE: real emails are sent</span>
+            {% else %}
+            <span class="status pending">DEMO: messages are simulated</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="mode-card">
+        <i class="fa-solid fa-comment-sms"></i>
+        <div>
+            <strong>SMS (to parent)</strong>
+            {% if state.sms_live %}
+            <span class="status present">LIVE: real SMS are sent</span>
+            {% else %}
+            <span class="status pending">DEMO: messages are simulated</span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if not state.email_live or not state.sms_live %}
+<div class="notice notice-purple">
+    <i class="fa-solid fa-circle-info"></i>
+    <div>
+        <strong>Demo mode is active for at least one channel.</strong>
+        Messages on that channel are only written to the log below and marked <em>simulated</em>.
+        To send real messages, fill in the credentials in the <code>.env</code> file and restart the server.
+    </div>
+</div>
+{% endif %}
+
+<section class="panel" id="sendPanel"
+         data-count="{{ absentees|length }}"
+         data-date="{{ selected }}"
+         data-label="{{ selected_label }}"
+         data-email-live="{{ 'yes' if state.email_live else 'no' }}"
+         data-sms-live="{{ 'yes' if state.sms_live else 'no' }}">
+
+    <form class="toolbar" method="get" action="/admin/notifications">
+        <div class="toolbar-right">
+            <div class="field"><input type="date" name="date" value="{{ selected }}" max="{{ today }}"></div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calendar-day"></i> Show</button>
+            <a href="/admin/notifications" class="btn btn-outline">Today</a>
+        </div>
+    </form>
+
+    <h3 style="margin: 6px 0 14px;">Absent on {{ selected_label }}
+        <span class="status absent">{{ absentees|length }} students</span>
+    </h3>
+
+    {% if absentees %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Student</th><th>Roll No.</th><th>Email</th><th>Parent Phone</th></tr></thead>
+            <tbody>
+                {% for s in absentees %}
+                <tr>
+                    <td><div class="cell-user"><span class="mini-avatar">{{ s.name[0]|upper }}</span> {{ s.name }}</div></td>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>+91 {{ s.parent_phone }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-row" style="margin-top: 18px;">
+        <button type="button" class="btn btn-primary" data-channels="email"><i class="fa-solid fa-envelope"></i> Send Email</button>
+        <button type="button" class="btn btn-primary" data-channels="sms"><i class="fa-solid fa-comment-sms"></i> Send SMS</button>
+        <button type="button" class="btn btn-outline" data-channels="email,sms"><i class="fa-solid fa-paper-plane"></i> Send Both</button>
+    </div>
+    <p class="empty-note" style="padding: 10px 0 0; text-align: left;">
+        Send these after class time. A student who has not scanned yet is counted as absent.
+        The same notification is never sent twice for the same student, channel and date.
+    </p>
+    {% else %}
+    <p class="empty-note">No absent students on this date. Nothing to send.</p>
+    {% endif %}
+</section>
+
+<section class="panel" style="margin-top: 24px;">
+    <h3>Send a test email</h3>
+    <div class="toolbar-right">
+        <div class="field"><input type="email" id="testTo" placeholder="your-email@example.com" maxlength="120"></div>
+        <button type="button" class="btn btn-outline" id="testBtn"><i class="fa-solid fa-vial"></i> Send Test</button>
+    </div>
+</section>
+
+<section class="panel" style="margin-top: 24px;">
+    <h3>Message log (latest 30)</h3>
+    {% if log %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Time (UTC)</th><th>Student</th><th>Channel</th><th>To</th><th>Result</th><th>Message</th></tr></thead>
+            <tbody>
+                {% for l in log %}
+                <tr>
+                    <td>{{ l.created_at }}</td>
+                    <td>{{ l.name or '-' }}</td>
+                    <td>{{ l.channel|upper }}</td>
+                    <td>{{ l.recipient }}</td>
+                    <td>
+                        {% if l.mode == 'sent' %}<span class="status present">Sent</span>
+                        {% elif l.mode == 'simulated' %}<span class="status pending">Simulated</span>
+                        {% else %}<span class="status absent">Failed</span>{% endif %}
+                    </td>
+                    <td>{{ l.message|truncate(90) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-note">No messages yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/notifications.js"></script>
+{% endblock %}

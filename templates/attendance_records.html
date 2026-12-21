@@ -1,0 +1,78 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Attendance Records{% endblock %}
+{% block page_title %}Attendance Records{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+    <form class="toolbar" method="get" action="/admin/attendance">
+        <div class="toolbar-right">
+            <div class="field">
+                <input type="date" name="date" value="{{ selected }}" max="{{ today }}">
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calendar-day"></i> Show</button>
+            <a href="/admin/attendance" class="btn btn-outline">Today</a>
+        </div>
+    </form>
+
+    <h3 style="margin: 6px 0 14px;">{{ selected_label }}
+        <span class="status present">{{ present_count }} Present</span>
+        <span class="status absent">{{ absent_count }} Absent</span>
+    </h3>
+
+    {% if records %}
+    <div class="toolbar">
+        <div class="toolbar-right">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search name or roll no.">
+            </div>
+            <div class="field">
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="present">Present</option>
+                    <option value="absent">Absent</option>
+                </select>
+            </div>
+            <div class="field">
+                <select id="branchFilter">
+                    <option value="">All branches</option>
+                    {% for b in branches %}<option value="{{ b|lower }}">{{ b }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table id="recordsTable">
+            <thead>
+                <tr><th>Student</th><th>Roll No.</th><th>Branch</th><th>Sem</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr data-search="{{ (r.name ~ ' ' ~ r.roll_number)|lower }}"
+                    data-status="{{ r.status|lower }}" data-branch="{{ r.branch|lower }}">
+                    <td><div class="cell-user"><span class="mini-avatar">{{ r.name[0]|upper }}</span> {{ r.name }}</div></td>
+                    <td>{{ r.roll_number }}</td>
+                    <td>{{ r.branch }}</td>
+                    <td>{{ r.semester }}</td>
+                    <td>{{ selected }}</td>
+                    <td>{{ r.time }}</td>
+                    <td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="empty-note" id="noMatch" hidden>No records match your filters.</p>
+    {% else %}
+    <p class="empty-note">No students were registered on or before this date.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/attendance_records.js"></script>
+{% endblock %}

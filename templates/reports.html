@@ -1,0 +1,123 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Reports and Analytics{% endblock %}
+{% block page_title %}Reports and Analytics{% endblock %}
+
+{% block content %}
+
+<section class="stats">
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+        <div><span>Total Students</span><strong>{{ data.total_students }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple"><i class="fa-solid fa-calendar-days"></i></div>
+        <div><span>Class Days Recorded</span><strong>{{ data.class_days }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-chart-pie"></i></div>
+        <div><span>Overall Attendance</span><strong>{{ data.overall_percent }}%</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div><span>Below {{ data.low_limit }}%</span><strong>{{ data.at_risk }}</strong></div>
+    </div>
+</section>
+
+<div id="chartError" class="alert error" hidden>
+    Charts could not load. Chart.js comes from the internet, so check your connection and reload.
+</div>
+
+<div class="chart-grid">
+    <section class="panel">
+        <h3>Today: Present vs Absent</h3>
+        <div class="chart-box"><canvas id="todayChart"></canvas></div>
+        <p class="empty-note" id="todayChart-empty" hidden>No students registered yet.</p>
+    </section>
+
+    <section class="panel">
+        <h3>Students at or above {{ data.low_limit }}%</h3>
+        <div class="chart-box"><canvas id="riskChart"></canvas></div>
+        <p class="empty-note" id="riskChart-empty" hidden>No attendance has been recorded yet.</p>
+    </section>
+</div>
+
+<section class="panel" style="margin-bottom: 20px;">
+    <h3>Attendance Percentage of Every Student</h3>
+    <div class="chart-scroll">
+        <div class="chart-box" id="studentChartBox"><canvas id="studentChart"></canvas></div>
+    </div>
+    <p class="empty-note" id="studentChart-empty" hidden>No attendance has been recorded yet.</p>
+</section>
+
+<section class="panel" style="margin-bottom: 20px;">
+    <form class="toolbar" method="get" action="/admin/reports">
+        <h3 style="margin: 0;">Daily Report: {{ data.month_label }}</h3>
+        <div class="toolbar-right">
+            <div class="field"><input type="month" name="month" value="{{ data.month }}" max="{{ data.this_month }}"></div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calendar-day"></i> Show</button>
+        </div>
+    </form>
+    <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+    <p class="empty-note" id="dailyChart-empty" hidden>No classes were recorded in {{ data.month_label }}.</p>
+</section>
+
+<section class="panel" style="margin-bottom: 20px;">
+    <h3>Monthly Report: 6 Months up to {{ data.month_label }}</h3>
+    <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+    <p class="empty-note" id="monthlyChart-empty" hidden>No classes were recorded in these months.</p>
+</section>
+
+<section class="panel">
+    <div class="panel-head toolbar">
+        <h3>Student-wise Report</h3>
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search name or roll no.">
+        </div>
+    </div>
+
+    {% if data.students %}
+    <div class="table-wrap">
+        <table id="reportTable">
+            <thead>
+                <tr><th>Student</th><th>Roll No.</th><th>Branch</th><th>Attended</th><th>Total Classes</th><th>Percentage</th></tr>
+            </thead>
+            <tbody>
+                {% for s in data.students %}
+                <tr data-search="{{ (s.name ~ ' ' ~ s.roll_number)|lower }}">
+                    <td><div class="cell-user"><span class="mini-avatar">{{ s.name[0]|upper }}</span> {{ s.name }}</div></td>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.branch }}</td>
+                    <td>{{ s.attended }}</td>
+                    <td>{{ s.total }}</td>
+                    <td>
+                        {% if s.percent is none %}
+                        -
+                        {% else %}
+                        <div class="pct-cell">
+                            <div class="pct-bar"><span class="{{ 'low' if s.percent < data.low_limit else '' }}" style="width: {{ s.percent }}%"></span></div>
+                            <strong>{{ s.percent }}%</strong>
+                            {% if s.percent < data.low_limit %}<span class="status absent">Low</span>{% endif %}
+                        </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="empty-note" id="noMatch" hidden>No students match your search.</p>
+    {% else %}
+    <p class="empty-note">No students yet.</p>
+    {% endif %}
+</section>
+
+<script id="reportData" type="application/json">{{ data|tojson }}</script>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/reports.js"></script>
+{% endblock %}

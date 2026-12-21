@@ -1,0 +1,58 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Take Attendance{% endblock %}
+{% block page_title %}Take Attendance{% endblock %}
+
+{% block content %}
+
+{% if blocked %}
+<section class="panel blocked-panel">
+    <i class="fa-solid fa-laptop"></i>
+    <h3>Face scanning is available only on a laptop or desktop computer</h3>
+    <p>This device looks like a phone or tablet, so the camera was not opened.</p>
+    <a href="/admin/dashboard" class="btn btn-primary">Back to Dashboard</a>
+</section>
+
+{% elif not face_ready %}
+<section class="panel blocked-panel">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h3>Face libraries are not installed</h3>
+    <p>Check the Flask terminal for the <code>WARNING</code> line.</p>
+    <a href="/admin/dashboard" class="btn btn-primary">Back to Dashboard</a>
+</section>
+
+{% else %}
+<section class="panel" id="recPanel">
+    <div class="notice notice-purple">
+        <i class="fa-solid fa-circle-info"></i>
+        <div><strong>How it works.</strong> The camera recognises the student, asks them to blink, then saves attendance. Each student can be marked once per day.</div>
+    </div>
+
+    <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="camera-placeholder" id="placeholder">
+            <i class="fa-solid fa-video-slash"></i>
+            <span>Camera is off</span>
+        </div>
+        <div class="face-guide" id="guide" hidden></div>
+        <div class="camera-prompt" id="prompt" hidden></div>
+    </div>
+    <canvas id="canvas" hidden></canvas>
+
+    <div class="result-box" id="resultBox">
+        <i class="fa-solid fa-user"></i>
+        <div><strong>Waiting</strong><span>Start the camera to begin.</span></div>
+    </div>
+
+    <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="startBtn"><i class="fa-solid fa-video"></i> Start Camera</button>
+        <button type="button" class="btn btn-outline" id="stopBtn" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/take_attendance.js"></script>
+{% endblock %}

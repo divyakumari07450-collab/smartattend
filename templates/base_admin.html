@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} - SmartAttend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/forms.css">
+</head>
+<body class="dash-body">
+    {% set role = session.get('role') %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <a href="/" class="logo logo-light sidebar-logo">
+            <span class="logo-icon"><i class="fa-solid fa-face-smile"></i></span>
+            <span class="logo-text">Smart<span>Attend</span></span>
+        </a>
+
+        <nav class="side-nav">
+            {% if role == 'admin' %}
+            <p class="nav-title">Main</p>
+            <a href="/admin/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="/admin/register-student" class="{{ 'active' if active_page == 'register' }}"><i class="fa-solid fa-user-plus"></i> Register Student</a>
+            <a href="/admin/take-attendance" class="{{ 'active' if active_page == 'attendance' }}"><i class="fa-solid fa-camera"></i> Take Attendance</a>
+            <a href="/admin/attendance" class="{{ 'active' if active_page == 'records' }}"><i class="fa-solid fa-table-list"></i> Attendance Records</a>
+
+            <p class="nav-title">Insights</p>
+            <a href="/admin/reports" class="{{ 'active' if active_page == 'reports' }}"><i class="fa-solid fa-chart-pie"></i> Reports and Analytics</a>
+            <a href="/admin/notifications" class="{{ 'active' if active_page == 'notifications' }}"><i class="fa-solid fa-bell"></i> Notifications</a>
+
+            <p class="nav-title">Manage</p>
+            <a href="/admin/students" class="{{ 'active' if active_page == 'students' }}"><i class="fa-solid fa-users"></i> Students</a>
+            <a href="/admin/teachers" class="{{ 'active' if active_page == 'teachers' }}"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
+            <a href="/admin/privacy" class="{{ 'active' if active_page == 'privacy' }}"><i class="fa-solid fa-shield-halved"></i> Privacy and Consent</a>
+            {% else %}
+            <p class="nav-title">Main</p>
+            <a href="/teacher/dashboard" class="{{ 'active' if active_page == 'dashboard' }}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="/admin/attendance" class="{{ 'active' if active_page == 'records' }}"><i class="fa-solid fa-table-list"></i> Attendance Records</a>
+            <a href="/admin/reports" class="{{ 'active' if active_page == 'reports' }}"><i class="fa-solid fa-chart-pie"></i> Reports and Analytics</a>
+            {% endif %}
+
+            <p class="nav-title">Account</p>
+            <a href="/account"><i class="fa-solid fa-key"></i> Account and Password</a>
+        </nav>
+
+        <a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>{% block page_title %}{% endblock %}</h1>
+                    <span class="today" id="todayDate"></span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="/account" class="user-chip" title="Account and password" style="text-decoration: none; color: inherit;">
+                    <div class="avatar">{{ (session.get('display_name') or 'A')[0]|upper }}</div>
+                    <div class="user-info">
+                        <strong>{{ session.get('display_name') or 'Admin' }}</strong>
+                        <span>{{ 'Teacher' if role == 'teacher' else 'Administrator' }}</span>
+                    </div>
+                </a>
+            </div>
+        </header>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
